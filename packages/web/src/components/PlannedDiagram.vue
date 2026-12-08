@@ -57,10 +57,10 @@ const HAS = ['Aprime', 'E', 'F', 'G', 'H', 'I']
 
     <!-- G : evaluation hardening, three parts -->
     <svg v-else-if="id === 'G'" viewBox="0 0 720 230" class="fig" role="img">
-      <rect x="25" y="45" width="200" height="140" rx="10" class="box" />
-      <text x="125" y="75" class="mid small b">1 · human raters</text>
-      <circle cx="85" cy="110" r="16" class="head" /><circle cx="165" cy="110" r="16" class="head" />
-      <text x="125" y="165" class="mid mono">κ (chance-corrected)</text>
+      <rect x="25" y="45" width="200" height="140" rx="10" class="box" opacity="0.45" />
+      <text x="125" y="75" class="mid small b" opacity="0.6">1 · human calibration</text>
+      <text x="125" y="120" class="mid mono" opacity="0.6">not run</text>
+      <text x="125" y="165" class="mid small" opacity="0.6">closed Oct 17, 2026</text>
       <rect x="260" y="45" width="200" height="140" rx="10" class="box" />
       <text x="360" y="75" class="mid small b">2 · judge separation</text>
       <rect x="285" y="95" width="65" height="40" rx="7" class="chip" /><text x="317" y="120" class="mid mono">judge A</text>
