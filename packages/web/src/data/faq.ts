@@ -84,7 +84,7 @@ const FAQ_JA: FaqItem[] = [
   },
   {
     q: `言い換え（S2）でデータが壊れたり、情報が失われたりしない？`,
-    a: `2種類の実素材で測りました。連邦準備制度の記者会見のような冗長な対話は、ファクトへの言い換えでトークンが約半分（0.49倍）になり、97.6%のファクトが元の文に裏付けられ、QA忠実性は92.0%。すでに簡潔なWikipediaの散文はほぼ不変（1.03倍）で忠実性は保たれます。つまり圧縮は「パイプラインの手柄」ではなく「元テキストの性質」で、冗長な社内文書ほど得をし、簡潔な文書では害を出さない、という挙動です。判定は現在自動で、人手による較正を次の段階として計画しています。`,
+    a: `2種類の実素材で測りました。連邦準備制度の記者会見のような冗長な対話は、ファクトへの言い換えでトークンが約半分（0.49倍）になり、97.6%のファクトが元の文に裏付けられ、QA忠実性は92.0%。すでに簡潔なWikipediaの散文はほぼ不変（1.03倍）で忠実性は保たれます。つまり圧縮は「パイプラインの手柄」ではなく「元テキストの性質」で、冗長な社内文書ほど得をし、簡潔な文書では害を出さない、という挙動です。判定は自動です。人手による較正（I5）は事前登録しましたが、実施せずに終了しました。`,
   },
   {
     q: `論文はどこで読める？`,
@@ -175,7 +175,7 @@ const FAQ_EN: FaqItem[] = [
   },
   {
     q: `Does the rephrasing step (S2) corrupt or lose information?`,
-    a: `Measured on two real source styles. Verbose dialogue (Federal Reserve press conferences) compresses to about half the tokens (0.49x) with 97.6% of facts entailed by their sources and 92.0% QA fidelity. Already-concise Wikipedia prose stays essentially unchanged (1.03x) with fidelity preserved. Compression is a property of the source style, not a trick of the pipeline: verbose institutional text gains, concise text is not harmed. Judgments are currently automatic; human calibration is the planned next step.`,
+    a: `Measured on two real source styles. Verbose dialogue (Federal Reserve press conferences) compresses to about half the tokens (0.49x) with 97.6% of facts entailed by their sources and 92.0% QA fidelity. Already-concise Wikipedia prose stays essentially unchanged (1.03x) with fidelity preserved. Compression is a property of the source style, not a trick of the pipeline: verbose institutional text gains, concise text is not harmed. Judgments are automatic. Human calibration (I5) was pre-registered but closed without being run.`,
   },
   {
     q: `Where can I read the papers?`,

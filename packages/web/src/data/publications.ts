@@ -27,7 +27,7 @@ const PUBS_EN: Publication[] = [
     venue: 'Proc. 2026 Int. Conf. on Applied Science and Technology (ICAST 2026), IEEE',
     location: 'Surabaya, Indonesia',
     date: 'Oct 9-10, 2026',
-    status: 'Accepted - camera-ready submitted',
+    status: 'Presented (Oct 9-10, Surabaya)',
     summary:
       'The measured architecture study: failure asymmetry (1/30 vs 30/30 across five seeds), a 12.89x read-cost gap, a 21.6x token gap, and S2 rephrasing measured on Federal Reserve dialogue and Wikipedia prose.',
     aixHref: 'https://aix.sc/publications/icast2026-ingest-time-fact-compilation',
@@ -91,7 +91,7 @@ const PUBS_JA: Publication[] = [
     venue: 'Proc. 2026 Int. Conf. on Applied Science and Technology (ICAST 2026), IEEE',
     location: 'スラバヤ・インドネシア',
     date: '2026年10月9-10日',
-    status: '採択済み・カメラレディ提出済み',
+    status: '発表済み（10月9-10日・スラバヤ）',
     summary:
       '実測アーキテクチャ実証：失敗の非対称性（5シードで1/30対30/30）、読み取りコスト12.89倍差、トークン21.6倍差、連邦準備制度対話とWikipedia散文でのS2言い換え実測。',
     aixHref: 'https://aix.sc/publications/icast2026-ingest-time-fact-compilation',

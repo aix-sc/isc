@@ -121,8 +121,7 @@ git push -u origin main
 ```
 
 Set `GITHUB_URL` in `packages/web/src/data/experiments.ts`. For a stable citation in the paper,
-cut a GitHub release and mint a **Zenodo DOI** for it (CIDR is single-blind, so a non-anonymous
-link is fine to cite).
+cut a GitHub release and mint a **Zenodo DOI** for it.
 
 ## License
 

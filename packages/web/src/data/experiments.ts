@@ -95,16 +95,16 @@ const EXPERIMENTS_EN: ExperimentMeta[] = [
   },
   {
     id: 'G',
-    name: 'Experiment G — evaluation hardening: human calibration, judge separation, held-out reproduction',
-    status: 'planned (specification fixed by pre-registration)',
+    name: 'Experiment G — evaluation hardening (judge separation)',
+    status: 'planned in part (human calibration closed without being run)',
     purpose:
-      'Harden the evidence behind the measured results. Three parts: (1) two independent external raters double-annotate the automatic entailment and QA-fidelity judgments, so accuracy claims rest on chance-corrected human agreement rather than a single LLM judge; (2) judge-model separation: re-judge the core cells with a different judge model chosen and recorded before the run; (3) reproduce the full protocol on a document-disjoint held-out set of 500 documents.',
+      'Harden the evidence behind the measured results. Human calibration (two external raters double-annotating the automatic judgments) was pre-registered but not carried out; it was closed on 2026-10-17. Judging remains automatic. Still planned: judge-model separation, which re-judges the core cells with a different judge model chosen and recorded before the run. For a held-out reproduction, see the published preprint arXiv:2608.20845.',
     data:
-      'Stratified samples for double annotation; a held-out corpus disjoint at the document level from everything used so far. Specifications and thresholds are committed to the repository as a pre-registration before execution.',
+      'The core cells of the measured experiments, re-judged by a second judge model. Specifications and thresholds are committed to the repository as a pre-registration before execution.',
     evaluation:
-      'Chance-corrected inter-rater agreement (e.g. Cohen\u2019s kappa) between human raters and against the automatic judge; side-by-side agreement between judge models; replication of the measured asymmetries on held-out data.',
+      'Side-by-side agreement between the original automatic judge and the second judge model.',
     outcomes:
-      'Either the asymmetries survive independent judgment and fresh data \u2014 or the protocol reveals where the automatic evaluation was too generous. Both outcomes are published.',
+      'Either the measured asymmetries hold under a different judge, or the comparison shows where the automatic evaluation was too generous. Both outcomes will be published.',
   },
   {
     id: 'H',
@@ -231,16 +231,16 @@ const EXPERIMENTS_JA: ExperimentMeta[] = [
   },
   {
     id: 'G',
-    name: '実験G — 評価の強化：人手較正・判定モデル分離・held-out再現',
-    status: '計画中（事前登録により仕様確定）',
+    name: '実験G — 評価の強化（判定モデル分離）',
+    status: '一部計画中（人手較正は実施せずに終了）',
     purpose:
-      '実測結果の証拠を強化します。3部構成：(1) 独立した外部評価者2名が自動の含意・QA忠実性判定を二重注釈し、精度主張を単一のLLM判定ではなく偶然一致補正つきの人間の一致率に載せる。(2) 判定モデル分離：実行前に選定・記録した別の判定モデルで中核セルを再判定。(3) 文書レベルで重複しないheld-out 500文書で全プロトコルを再現。',
+      '実測結果の証拠を強化します。人手較正（外部評価者2名による自動判定の二重注釈）は事前登録しましたが、実施していません。この項目は2026年10月17日に終了しました。判定は自動のままです。引き続き計画しているのは判定モデル分離で、実行前に選定・記録した別の判定モデルで中核セルを再判定します。held-out再現については、公開済みのプレプリント arXiv:2608.20845 を参照してください。',
     data:
-      '二重注釈用の層化サンプル。これまでの全データと文書単位で分離したheld-outコーパス。仕様と閾値は実行前に事前登録としてリポジトリへコミット。',
+      '実測実験の中核セルを、第2の判定モデルで再判定します。仕様と閾値は実行前に事前登録としてリポジトリへコミットします。',
     evaluation:
-      '評価者間・対自動判定の偶然一致補正つき一致率（Cohen\u2019s kappa等）。判定モデル間の一致の並記。held-outデータでの非対称性の再現。',
+      '元の自動判定と第2の判定モデルとの一致を並べて示します。',
     outcomes:
-      '非対称性が独立judgmentと新データに耐えるか、あるいは自動評価が甘すぎた箇所が判明するか — どちらの結果も公表します。',
+      '別の判定モデルでも非対称性が保たれるか、あるいは自動評価が甘すぎた箇所が判明するか。どちらの結果も公表します。',
   },
   {
     id: 'H',
@@ -288,31 +288,3 @@ export function getExperiments(locale: Locale): ExperimentMeta[] {
 
 // Back-compat default export (English) for any non-localized consumer.
 export const EXPERIMENTS = EXPERIMENTS_EN
-
-interface RoadmapItem { when: string; title: string; detail: string }
-
-const ROADMAP_EN: RoadmapItem[] = [
-  { when: 'Weeks 1–2', title: 'Real-corpus Experiment C + Experiment A c-values', detail: 'Embed a Wikipedia subset via an embedding API; run incremental vs full re-SVD on real embeddings against the revision stream; measure c_c/c_m/c_q/c_r.' },
-  { when: 'Weeks 3–4', title: 'Breadth: Experiment B and D1', detail: 'Run-to-run variance (B) and provenance/attribution accuracy (D1).' },
-  { when: 'Early July', title: 'Empirical research paper → arXiv (cs.DB)', detail: 'With measured A+C (and B/D1) it is a research paper, not a position paper — eligible for arXiv with no prior-acceptance requirement.' },
-  { when: 'Aug 4, 2026', title: 'CIDR 2027 position-paper submission', detail: 'The 6-page vision framing, citing the arXiv empirical companion.' },
-]
-
-const ROADMAP_JA: RoadmapItem[] = [
-  { when: '第1〜2週', title: '実コーパスでの実験C + 実験A の c 値', detail: '埋め込みAPIで Wikipedia の一部を埋め込み、実際の埋め込みに対して改訂ストリームで増分 vs 完全再SVD を実行し、c_c/c_m/c_q/c_r を測定する。' },
-  { when: '第3〜4週', title: '広がり: 実験B と D1', detail: '実行間のばらつき（B）と来歴/帰属の精度（D1）。' },
-  { when: '7月上旬', title: '実証研究論文 → arXiv (cs.DB)', detail: '測定済みの A+C（および B/D1）があれば、ポジションペーパーではなく研究論文となり、事前採択を要さず arXiv に投稿可能。' },
-  { when: '2026年8月4日', title: 'CIDR 2027 ポジションペーパー投稿', detail: 'arXiv の実証版を引用した、6ページのビジョン提示。' },
-]
-
-const ROADMAP_BY_LOCALE: Record<Locale, RoadmapItem[]> = {
-  en: ROADMAP_EN,
-  ja: ROADMAP_JA,
-}
-
-export function getRoadmap(locale: Locale): RoadmapItem[] {
-  return ROADMAP_BY_LOCALE[locale] ?? ROADMAP_EN
-}
-
-// Back-compat default export (English).
-export const ROADMAP = ROADMAP_EN

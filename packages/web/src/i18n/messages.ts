@@ -103,7 +103,7 @@ export const en = {
     downloads: { code: 'Experiment code', measurements: 'Per-event measurements', summary: 'Summary', figure: 'Figure' },
   },
   experiments: {
-    publishedIcast: 'Measured & published — IEEE ICAST-ES 2026 (accepted; presenting Oct 9–10, Surabaya). Every number below comes from the peer-reviewed paper and its frozen public artifacts.',
+    publishedIcast: 'Measured & published — IEEE ICAST-ES 2026 (presented Oct 9–10, Surabaya). Every number below comes from the peer-reviewed paper and its frozen public artifacts.',
     publishedIes: 'Measured & published — IEEE IES 2026 (presented Aug 2, Yogyakarta).',
     kicker: '02 · The experiments',
     title: 'Seven experiments',
@@ -166,7 +166,7 @@ export const en = {
       exact: 'Adversarial governance questions (6 × 5 seeds; spot checks 3 × 5). QSR = query-time semantic reconstruction over 64 noisy rows; ISC reads the compiled substrate row. Mean exact rate across seeds.',
       cost: 'Log scale. Mean per-question cost at July 8, 2026 provider prices, recorded in the harness for reproducibility. Price ratios vary with providers; the token asymmetry is architectural.',
       tokens: 'Cost sweep on simple revision tasks (9 × 5 seeds, 128 context rows for QSR); both architectures exact in every seed — the comparison isolates footprint.',
-      s2: 'S2 rephrasing on two real source styles: 25 Federal Reserve press-conference excerpts (dialogue, 0.49× tokens) and 30 Wikipedia passages (dense prose, 1.03×). Judgments are automatic; human calibration is planned (I5).',
+      s2: 'S2 rephrasing on two real source styles: 25 Federal Reserve press-conference excerpts (dialogue, 0.49× tokens) and 30 Wikipedia passages (dense prose, 1.03×). Judgments are automatic; human calibration (I5) was closed without being run.',
     },
     provenance: 'Every number traces to the frozen run artifacts:',
     links: { repo: 'harness (GitHub)', freeze: 'data-freeze-2026-07-16', evidence: 'evidence document' },
@@ -199,7 +199,7 @@ export const en = {
     Aprime: 'The plan in one picture: run both pipelines end-to-end on a real corpus, measure the four cost constants, and read the crossing point off as a measured R* — the read count after which compiling once beats re-deriving every time.',
     E: 'When new documents drift away from the current axes, add a small incremental axis (+Δ) instead of recomputing the whole decomposition — maintenance stays proportional to change.',
     F: 'A model-generation change is absorbed by re-embedding only a small anchor set, then mapping everything else through an orthogonal Procrustes transform Ω — instead of re-embedding the entire corpus.',
-    G: 'Three independent hardening steps: two human raters with chance-corrected agreement, a second judge model recorded before the run, and a full replay on 500 document-disjoint held-out documents.',
+    G: 'Human calibration was pre-registered but closed on 2026-10-17 without being run. Still planned: a second judge model, chosen and recorded before the run, re-judges the core cells side by side. For a held-out reproduction, see arXiv:2608.20845.',
     H: 'Three arms on the same corpus: QSR pays the semantic labor at read time, doc2query expands retrieval keys but the reader still consumes raw text, ISC compiles the payload the reader consumes.',
     I: 'The full ledger — ingest and maintenance included, not just reads — measured on real revision streams at growing scale, with the break-even R* re-measured end-to-end.',
   },
@@ -218,12 +218,11 @@ export const en = {
     urakiRole: 'Associate Professor, Faculty of Data Science, Musashino University · Asia AI Institute (Tokyo)',
     urakiBio: 'PhD in Media and Governance, Keio University. Specializes in semantics-based data analysis, pursuing methodologies that bring expert experience and knowledge into analysis; advances the Semantic Microscope with Prof. Yasushi Kiyoki. Former member of Japan\'s national freestyle ski team and former FIS committee member; currently Information & Science staff for the Japanese Olympic Committee (JOC).',
     github: 'GitHub (OSS) ↗',
-    cidr: 'CIDR 2027 ↗',
     backToTop: 'Back to top ↑',
     muds: 'Musashino Data Science ↗',
     aixLab: 'AIx / Uraki–Takahashi Lab ↗',
     fine:
-      'Open source under the MIT license. Experiment figures are synthetic-data pilots of the harness; the real-corpus run is the next step.',
+      'Open source under the MIT license. Measured results on this site are those reported in published work: IEEE ICAST-ES 2026, IEEE IES 2026 (arXiv:2608.16621), and arXiv:2608.20845. Experiments marked “planned” have not been run.',
   },
 }
 
@@ -329,7 +328,7 @@ export const ja: typeof en = {
     downloads: { code: '実験コード', measurements: 'イベント別の測定値', summary: 'サマリ', figure: '図' },
   },
   experiments: {
-    publishedIcast: '実測・出版済み — IEEE ICAST-ES 2026（採択・10/9–10スラバヤ発表）。以下の数値はすべて査読済み論文と公開済みの凍結アーティファクトに由来します。',
+    publishedIcast: '実測・出版済み — IEEE ICAST-ES 2026（10/9–10 スラバヤで発表済み）。以下の数値はすべて査読済み論文と公開済みの凍結アーティファクトに由来します。',
     publishedIes: '実測・出版済み — IEEE IES 2026（8/2ジョグジャカルタ発表）。',
     kicker: '02 · 実験',
     title: '7つの実験',
@@ -392,7 +391,7 @@ export const ja: typeof en = {
       exact: '敵対的ガバナンス質問（6問×5シード；spot checkは3×5）。QSR=64行のノイズ混じり文脈からのクエリ時再構成、ISC=コンパイル済み基層行の読み取り。シード平均のexact率。',
       cost: '対数スケール。2026年7月8日時点のプロバイダ公表価格による平均コスト/問（価格はハーネスに記録済み）。価格比はプロバイダ依存、トークン非対称性はアーキテクチャ由来。',
       tokens: '単純改訂タスクのコストスイープ（9問×5シード・QSRは128行文脈）。両アーキテクチャとも全シードexact — 比較はフットプリントのみを分離。',
-      s2: '実素材2スタイルでのS2言い換え：連邦準備制度の会見抜粋25件（対話・トークン0.49×）とWikipedia 30件（密な散文・1.03×）。判定は自動で、人手較正（I5）を計画中。',
+      s2: '実素材2スタイルでのS2言い換え：連邦準備制度の会見抜粋25件（対話・トークン0.49×）とWikipedia 30件（密な散文・1.03×）。判定は自動です。人手較正（I5）は実施せずに終了しました。',
     },
     provenance: 'すべての数値は凍結された実行アーティファクトに遡れます：',
     links: { repo: 'ハーネス（GitHub）', freeze: 'data-freeze-2026-07-16', evidence: 'エビデンス文書' },
@@ -425,7 +424,7 @@ export const ja: typeof en = {
     Aprime: '計画の一枚図：実コーパスで両パイプラインを端から端まで走らせ、4つのコスト定数を実測し、交点を実測のR*として読み取る — 「一度コンパイル」が「毎回再導出」に勝ち始める読み取り回数。',
     E: '新しい文書が既存の軸からずれてきたら、全体を再分解せず小さな増分軸（+Δ）を足す — 保守は変化量に比例したまま。',
     F: 'モデル世代の変更は、小さなアンカー集合だけ再埋め込みし、残り全部を直交Procrustes変換Ωで写像して吸収 — コーパス全体の再埋め込みを回避。',
-    G: '3つの独立した強化：偶然一致補正つきの人手評価者2名、実行前に記録した第2の判定モデル、文書分離のheld-out 500文書での全再現。',
+    G: '人手較正は事前登録しましたが、2026年10月17日に実施せずに終了しました。引き続き計画しているのは、実行前に選定・記録した第2の判定モデルで中核セルを再判定し、結果を並べて示すことです。held-out再現については arXiv:2608.20845 を参照してください。',
     H: '同一コーパスに3アーム：QSRは読み取り時に意味の労働を支払い、doc2queryは検索キーを拡張するが読み手は生テキストのまま、ISCは読み手が消費するペイロード自体をコンパイル。',
     I: '全台帳 — 読み取りだけでなく取込と保守を含む — を実改訂ストリーム・拡大する規模で実測し、損益分岐R*をエンドツーエンドで測り直す。',
   },
@@ -444,12 +443,11 @@ export const ja: typeof en = {
     urakiRole: '武蔵野大学データサイエンス学部 准教授 · Asia AI Institute（東京）',
     urakiBio: '慶應義塾大学大学院政策・メディア研究科博士課程修了、博士（政策・メディア）。意味に基づくデータ分析を専門とし、専門家の経験や知識を分析に取り込む方法論を追究。「Semantic Microscope」を清木康教授と推進。元フリースタイルスキー日本代表・国際スキー連盟（FIS）委員を歴任し、現在は日本オリンピック委員会（JOC）情報・科学スタッフ。',
     github: 'GitHub (OSS) ↗',
-    cidr: 'CIDR 2027 ↗',
     backToTop: 'トップへ戻る ↑',
     muds: 'Musashino Data Science ↗',
     aixLab: 'AIx / 浦木・高橋研究室 ↗',
     fine:
-      'MIT ライセンスのオープンソース。実験の図はハーネスの合成データによるパイロットであり、実コーパス実行が次のステップです。',
+      'MIT ライセンスのオープンソース。このサイトの実測結果は、出版済みの論文（IEEE ICAST-ES 2026、IEEE IES 2026（arXiv:2608.16621）、arXiv:2608.20845）で報告したものです。「計画中」と記した実験は実施していません。',
   },
 }
 
