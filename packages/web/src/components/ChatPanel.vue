@@ -72,7 +72,11 @@ async function send(text: string) {
     messages.value.push({ who: 'bot', text: answer })
     refreshSuggestions() // regenerate from the new last Q&A (non-blocking)
   } catch (e) {
-    messages.value.push({ who: 'bot', text: (e as Error).message })
+    // Firebase reports an unreachable function (CORS / network / billing off) as code
+    // "functions/internal" with the bare message "internal"; show a readable notice instead.
+    const code = (e as { code?: string }).code ?? ''
+    const text = code.startsWith('functions/') ? t('chat.unavailable') : (e as Error).message
+    messages.value.push({ who: 'bot', text })
   } finally {
     busy.value = false
   }

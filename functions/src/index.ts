@@ -10,6 +10,15 @@ initializeApp()
 const GEMINI_KEY = defineSecret('GEMINI_KEY')
 const MODEL = 'gemini-2.5-flash'
 
+// Cost guards (cloud-cost-safety): research site, so a small instance cap is enough.
+// Raising maxInstances only costs speed; leaving it unset can cost without bound.
+const LIMITS = { maxInstances: 2, concurrency: 10, timeoutSeconds: 30, memory: '256MiB' } as const
+// Input caps: the callable is public, so bound what one call can send to Gemini.
+const MAX_QUESTION_CHARS = 2000
+const MAX_CONTEXT_CHARS = 40000
+const MAX_HISTORY_TURNS = 12
+const MAX_TURN_CHARS = 4000
+
 // Spreadsheet that mirrors newsletter sign-ups. Share this sheet (Editor) with the
 // function's runtime service account, then set SUBSCRIBERS_SHEET_ID in functions/.env.
 const SUBSCRIBERS_SHEET_ID = defineString('SUBSCRIBERS_SHEET_ID', { default: '' })
@@ -27,13 +36,20 @@ interface GeminiResponse {
 // Server-side Gemini proxy: keeps the API key in a Secret, never on the client.
 // Grounds answers in the experiment context, and logs the question to Firestore.
 export const geminiChat = onCall(
-  { secrets: [GEMINI_KEY], cors: true, region: 'us-central1' },
+  { secrets: [GEMINI_KEY], cors: true, region: 'us-central1', ...LIMITS },
   async (req): Promise<{ text: string }> => {
     const { context, history, question } = (req.data ?? {}) as ChatRequest
     if (!question || typeof question !== 'string')
       throw new HttpsError('invalid-argument', 'A "question" string is required.')
+    if (question.length > MAX_QUESTION_CHARS)
+      throw new HttpsError('invalid-argument', 'The question is too long.')
+    if (String(context ?? '').length > MAX_CONTEXT_CHARS)
+      throw new HttpsError('invalid-argument', 'The context is too long.')
 
-    const turns = Array.isArray(history) ? history : []
+    const turns = (Array.isArray(history) ? history : [])
+      .slice(-MAX_HISTORY_TURNS)
+      .filter((h) => (h?.role === 'user' || h?.role === 'model') && typeof h.text === 'string')
+      .map((h) => ({ role: h.role, text: h.text.slice(0, MAX_TURN_CHARS) }))
     const contents = [
       ...turns.map((h) => ({ role: h.role, parts: [{ text: h.text }] })),
       { role: 'user', parts: [{ text: question }] },
@@ -53,7 +69,10 @@ export const geminiChat = onCall(
       { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) },
     )
     const data = (await res.json()) as GeminiResponse
-    if (data.error) throw new HttpsError('internal', data.error.message ?? 'Gemini API error')
+    if (data.error) {
+      logger.error('Gemini API error', { status: res.status, message: data.error.message })
+      throw new HttpsError('unavailable', 'The AI service is temporarily unavailable.')
+    }
 
     const candidate = data.candidates?.[0]
     let text =
@@ -77,7 +96,7 @@ interface SubscribeRequest { email?: string; locale?: string }
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export const subscribeNewsletter = onCall(
-  { cors: true, region: 'us-central1' },
+  { cors: true, region: 'us-central1', ...LIMITS },
   async (req): Promise<{ ok: true }> => {
     const { email: rawEmail, locale: rawLocale } = (req.data ?? {}) as SubscribeRequest
     const email = String(rawEmail ?? '').trim().toLowerCase()

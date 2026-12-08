@@ -138,6 +138,8 @@ export const en = {
       'Configure Firebase (.env) and deploy the geminiChat function — or run firebase emulators:start — to enable the chat.',
     notConfiguredError:
       'Chat needs Firebase configured (set .env and deploy the geminiChat function, or run emulators).',
+    unavailable:
+      'The chat is not available right now. Please try again later — the experiment pages above still have every result.',
     suggestions: [
       'What does R* mean and how is it computed?',
       'Why is incremental maintenance cheaper as the corpus grows?',
@@ -363,6 +365,8 @@ export const ja: typeof en = {
       'Firebase（.env）を設定し geminiChat 関数をデプロイ — または firebase emulators:start を実行 — するとチャットが有効になります。',
     notConfiguredError:
       'チャットには Firebase の設定が必要です（.env を設定し geminiChat 関数をデプロイ、またはエミュレータを実行）。',
+    unavailable:
+      'いまチャットを使えません。時間をおいてお試しください。結果はすべて上の実験のページで見られます。',
     suggestions: [
       'R* とは何で、どう計算されますか?',
       'コーパスが成長すると、なぜ増分保守の方が安いのですか?',

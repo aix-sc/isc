@@ -28,7 +28,7 @@
   "functions": {
     "source": "functions",
     "predeploy": [
-      "yarn workspace @isc/functions build"
+      "yarn workspace @ekiden/isc-functions build"
     ]
   },
   "firestore": {
